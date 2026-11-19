@@ -16,7 +16,9 @@ defaults:
 
 jobs:
   check:
-    runs-on: docker-light
+    # Runs for pushes and for pull requests from this repository only.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: docker
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
