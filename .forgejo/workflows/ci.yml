@@ -16,7 +16,7 @@ defaults:
 
 jobs:
   check:
-    runs-on: docker
+    runs-on: docker-light
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
